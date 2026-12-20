@@ -1,0 +1,23 @@
+{
+  "max_kv_share": 0.50,
+  "max_fragmentation": 0.25,
+  "require_compressed_kv": false,
+  "min_ridge_ratio": 0.02,
+  "min_os_reserve_bytes_discrete": 536870912,
+  "min_os_reserve_bytes_unified": 1073741824,
+  "min_workspace_bytes": 268435456,
+  "suppressions": [
+    {
+      "rule_id": "KBG008",
+      "reason": "Low-batch interactive decode is intentionally memory-bandwidth bound on this target host",
+      "owner": "serving-team",
+      "expires": "2027-12-31"
+    },
+    {
+      "rule_id": "KBG004",
+      "reason": "Temporary KV memory exemption awaiting MLA rollout",
+      "owner": "serving-team",
+      "expires": "2026-06-01"
+    }
+  ]
+}

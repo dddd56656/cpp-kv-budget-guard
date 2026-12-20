@@ -1,0 +1,39 @@
+{
+  "name": "paged_sla_moe_draft",
+  "description": "Triggers KBG001, KBG005, KBG006, KBG007, KBG008, KBG009, KBG010",
+  "model": {
+    "total_params": 12000000000,
+    "active_params": 6000000000,
+    "weight_bits": "fp16",
+    "kv_bits": "fp16",
+    "attention": "gqa",
+    "n_layers": 32,
+    "n_q_heads": 32,
+    "n_kv_heads": 8,
+    "head_dim": 128,
+    "total_experts": 16,
+    "active_experts": 4
+  },
+  "workload": {
+    "seq_len": 130,
+    "batch_size": 1,
+    "block_size": 128,
+    "block_metadata_bytes": 16,
+    "min_batch_size": 1,
+    "target_tpot_ms": 5.0
+  },
+  "hardware": {
+    "memory_mode": "discrete",
+    "total_memory_bytes": 25769803776,
+    "mem_bandwidth_gbps": 1008.0,
+    "peak_tflops": 330.0,
+    "os_reserve_bytes": 0,
+    "workspace_bytes": 0
+  },
+  "extras": {
+    "draft_params": 1500000000,
+    "draft_weight_bits": "fp16",
+    "adapter_bytes": 536870912,
+    "adapter_count": 2
+  }
+}

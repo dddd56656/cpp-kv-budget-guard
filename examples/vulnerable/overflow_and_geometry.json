@@ -1,0 +1,31 @@
+{
+  "name": "overflow_and_geometry",
+  "description": "Triggers KBG001, KBG002 (u32/i64/u64 overflow), and KBG012 (unknown scheme and invalid geometry)",
+  "model": {
+    "total_params": 7000000000,
+    "active_params": 9000000000,
+    "weight_bits": "bogus_q9",
+    "kv_bits": "fp16",
+    "attention": "gqa",
+    "n_layers": 32,
+    "kv_layers": 40,
+    "n_q_heads": 8,
+    "n_kv_heads": 16,
+    "head_dim": 128,
+    "total_experts": 8,
+    "active_experts": 16
+  },
+  "workload": {
+    "seq_len": 1000000000000,
+    "batch_size": 1000000000,
+    "block_size": 16
+  },
+  "hardware": {
+    "memory_mode": "discrete",
+    "total_memory_bytes": 25769803776,
+    "mem_bandwidth_gbps": 1000.0,
+    "peak_tflops": 200.0,
+    "os_reserve_bytes": 1073741824,
+    "workspace_bytes": 536870912
+  }
+}

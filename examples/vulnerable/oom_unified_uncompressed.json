@@ -1,0 +1,31 @@
+{
+  "name": "oom_unified_uncompressed",
+  "description": "Triggers KBG001, KBG002 (naive u32 KV overflow), KBG003, KBG004, KBG006, KBG007, KBG008",
+  "model": {
+    "total_params": 14000000000,
+    "active_params": 14000000000,
+    "weight_bits": "fp16",
+    "kv_bits": "fp16",
+    "attention": "mha",
+    "n_layers": 40,
+    "n_q_heads": 40,
+    "n_kv_heads": 40,
+    "head_dim": 128
+  },
+  "workload": {
+    "seq_len": 20480,
+    "batch_size": 1,
+    "block_size": 128,
+    "block_metadata_bytes": 16,
+    "target_tpot_ms": 50.0
+  },
+  "hardware": {
+    "memory_mode": "unified",
+    "total_memory_bytes": 38654705664,
+    "unified_usable_ratio": 0.75,
+    "mem_bandwidth_gbps": 150.0,
+    "peak_tflops": 14.0,
+    "os_reserve_bytes": 2147483648,
+    "workspace_bytes": 1073741824
+  }
+}

@@ -1,0 +1,34 @@
+{
+  "name": "unified_36gb_gqa_q4",
+  "description": "Synthetic 32B-class GQA Q4_K + Q8_0 KV profile on a 36 GiB unified-memory host",
+  "model": {
+    "total_params": 32000000000,
+    "active_params": 32000000000,
+    "weight_bits": "q4_k",
+    "kv_bits": "q8_0",
+    "attention": "gqa",
+    "n_layers": 64,
+    "kv_layers": 64,
+    "n_q_heads": 40,
+    "n_kv_heads": 8,
+    "head_dim": 128
+  },
+  "workload": {
+    "seq_len": 4096,
+    "prompt_len": 2048,
+    "batch_size": 1,
+    "block_size": 16,
+    "block_metadata_bytes": 16,
+    "min_batch_size": 1,
+    "target_tpot_ms": 150.0
+  },
+  "hardware": {
+    "memory_mode": "unified",
+    "total_memory_bytes": 38654705664,
+    "unified_usable_ratio": 0.75,
+    "mem_bandwidth_gbps": 150.0,
+    "peak_tflops": 14.0,
+    "os_reserve_bytes": 2147483648,
+    "workspace_bytes": 1073741824
+  }
+}

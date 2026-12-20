@@ -1,0 +1,42 @@
+{
+  "name": "all_rules_combined",
+  "description": "Exercises KBG001..KBG010 and KBG012 directly, plus KBG011 when audited with examples/policy.json --as-of 2026-12-20",
+  "model": {
+    "total_params": 12000000000,
+    "active_params": 6000000000,
+    "weight_bits": "q4_k",
+    "kv_bits": "fp16",
+    "attention": "mha",
+    "n_layers": 32,
+    "kv_layers": 32,
+    "n_q_heads": 32,
+    "n_kv_heads": 32,
+    "head_dim": 128,
+    "total_experts": 16,
+    "active_experts": 32
+  },
+  "workload": {
+    "seq_len": 16385,
+    "prompt_len": 4096,
+    "batch_size": 1,
+    "block_size": 16384,
+    "block_metadata_bytes": 16,
+    "min_batch_size": 1,
+    "target_tpot_ms": 20.0
+  },
+  "hardware": {
+    "memory_mode": "unified",
+    "total_memory_bytes": 38654705664,
+    "unified_usable_ratio": 0.75,
+    "mem_bandwidth_gbps": 150.0,
+    "peak_tflops": 100.0,
+    "os_reserve_bytes": 0,
+    "workspace_bytes": 0
+  },
+  "extras": {
+    "draft_params": 4000000000,
+    "draft_weight_bits": "fp16",
+    "adapter_bytes": 536870912,
+    "adapter_count": 1
+  }
+}

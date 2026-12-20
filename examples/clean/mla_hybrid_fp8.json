@@ -1,0 +1,38 @@
+{
+  "name": "mla_hybrid_fp8",
+  "description": "Synthetic 60B/8B MoE hybrid MLA + recurrent-layer FP8 profile on an 80 GiB discrete GPU",
+  "model": {
+    "total_params": 60000000000,
+    "active_params": 8000000000,
+    "weight_bits": "fp8",
+    "kv_bits": "fp8",
+    "attention": "mla",
+    "n_layers": 40,
+    "kv_layers": 12,
+    "n_q_heads": 32,
+    "n_kv_heads": 32,
+    "head_dim": 128,
+    "kv_lora_rank": 512,
+    "qk_rope_head_dim": 64,
+    "recurrent_state_bytes_per_layer": 1048576,
+    "total_experts": 64,
+    "active_experts": 8
+  },
+  "workload": {
+    "seq_len": 16384,
+    "prompt_len": 4096,
+    "batch_size": 8,
+    "block_size": 32,
+    "block_metadata_bytes": 32,
+    "min_batch_size": 4,
+    "target_tpot_ms": 15.0
+  },
+  "hardware": {
+    "memory_mode": "discrete",
+    "total_memory_bytes": 85899345920,
+    "mem_bandwidth_gbps": 2000.0,
+    "peak_tflops": 312.0,
+    "os_reserve_bytes": 1073741824,
+    "workspace_bytes": 2147483648
+  }
+}
