@@ -14,6 +14,13 @@
 
 namespace kvbg {
 
+JsonValue::JsonValue() = default;
+JsonValue::~JsonValue() = default;
+JsonValue::JsonValue(const JsonValue&) = default;
+JsonValue::JsonValue(JsonValue&&) noexcept = default;
+JsonValue& JsonValue::operator=(const JsonValue&) = default;
+JsonValue& JsonValue::operator=(JsonValue&&) noexcept = default;
+
 JsonValue JsonValue::make_null() {
     JsonValue v;
     v.type = Type::Null;
@@ -104,7 +111,7 @@ void JsonValue::set(std::string key, JsonValue value) {
             return;
         }
     }
-    object_val.emplace_back(std::move(key), std::move(value));
+    object_val.push_back(JsonField{std::move(key), std::move(value)});
 }
 
 void JsonValue::push_back(JsonValue value) {
@@ -552,7 +559,7 @@ private:
             if (!parse_value(val, depth)) {
                 return false;
             }
-            out.object_val.emplace_back(std::move(key), std::move(val));
+            out.object_val.push_back(JsonField{std::move(key), std::move(val)});
             skip_ws();
             if (pos_ >= input_.size()) {
                 return fail("unterminated JSON object", pos_);

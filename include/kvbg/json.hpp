@@ -12,6 +12,8 @@ namespace kvbg {
 constexpr std::size_t kMaxJsonInputBytes = 4u * 1024u * 1024u;
 constexpr std::size_t kMaxJsonNestingDepth = 64u;
 
+struct JsonField;
+
 struct JsonValue {
     enum class Type { Null, Bool, Number, String, Array, Object };
 
@@ -24,7 +26,14 @@ struct JsonValue {
     double num_val = 0.0;
     std::string str_val;
     std::vector<JsonValue> array_val;
-    std::vector<std::pair<std::string, JsonValue>> object_val;
+    std::vector<JsonField> object_val;
+
+    JsonValue();
+    ~JsonValue();
+    JsonValue(const JsonValue&);
+    JsonValue(JsonValue&&) noexcept;
+    JsonValue& operator=(const JsonValue&);
+    JsonValue& operator=(JsonValue&&) noexcept;
 
     static JsonValue make_null();
     static JsonValue make_bool(bool v);
@@ -45,6 +54,11 @@ struct JsonValue {
     bool is_string() const { return type == Type::String; }
     bool is_array() const { return type == Type::Array; }
     bool is_object() const { return type == Type::Object; }
+};
+
+struct JsonField {
+    std::string first;
+    JsonValue second;
 };
 
 struct JsonParseResult {
